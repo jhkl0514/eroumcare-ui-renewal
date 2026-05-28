@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<link rel="stylesheet" href="../components.css">
+<style>html,body{margin:0;background:#fff;}.w{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}</style>
+</head><body><div class="w">
+<div class="ec-field">
+  <label class="ec-field__label">수급자 성함<span class="ec-field__req">*</span></label>
+  <input class="ec-input" placeholder="성함을 입력해 주세요" />
+  <div class="ec-field__hint">주민등록상 성함을 입력하세요.</div>
+</div>
+<div class="ec-field">
+  <label class="ec-field__label">생년월일</label>
+  <input class="ec-input" value="1952-04-18" />
+</div>
+<div class="ec-field">
+  <label class="ec-field__label">장기요양인정번호</label>
+  <input class="ec-input ec-input--error" value="L-0000-0000-0000" />
+  <div class="ec-field__hint ec-field__hint--error">번호 형식이 올바르지 않습니다.</div>
+</div>
+<div class="ec-field">
+  <label class="ec-field__label">비고</label>
+  <input class="ec-input" value="참고 사항입니다." disabled />
+</div>
+</div></body></html>

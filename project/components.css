@@ -1,0 +1,334 @@
+/* =========================================================================
+   EroumCare — components.css
+   Interaction + component styles built on colors_and_type.css tokens.
+   Matches Figma Button / Badge / Chips / Textfield / Card / Modal specs.
+   ========================================================================= */
+
+/* --------------------------------------------------------------------------
+   BUTTON
+   Sizes: SM (36px) / MD (44px) / LG (54px)
+   Types: primary (filled) / secondary (outline) / tertiary (text) / danger
+   -------------------------------------------------------------------------- */
+.ec-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--ec-radius-sm);
+  font-family: var(--ec-font-family-base);
+  letter-spacing: var(--ec-tracking-ko);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color .12s ease, border-color .12s ease, color .12s ease, opacity .12s ease;
+  white-space: nowrap;
+}
+.ec-btn:focus-visible { outline: 2px solid var(--ec-brand); outline-offset: 2px; }
+
+/* Sizes */
+.ec-btn--sm { height: 36px; padding: 0 12px; font-size: 14px; line-height: 20px; font-weight: 700; }
+.ec-btn--md { height: 44px; padding: 0 16px; font-size: 16px; line-height: 24px; font-weight: 700; }
+.ec-btn--lg { height: 54px; padding: 0 16px; font-size: 18px; line-height: 26px; font-weight: 700; }
+
+/* Primary */
+.ec-btn--primary { background: var(--ec-brand); color: #fff; }
+.ec-btn--primary:hover:not(:disabled) { background: var(--ec-brand-hover); }
+.ec-btn--primary:active:not(:disabled) { background: var(--ec-brand-pressed); }
+.ec-btn--primary:disabled { background: var(--ec-grey-300); color: #fff; cursor: not-allowed; }
+
+/* Secondary (outline) */
+.ec-btn--secondary { background: #fff; color: var(--ec-brand); border-color: var(--ec-brand); }
+.ec-btn--secondary:hover:not(:disabled) { background: var(--ec-brand-sub); }
+.ec-btn--secondary:active:not(:disabled) { background: var(--ec-darkblue-200); }
+.ec-btn--secondary:disabled { color: var(--ec-grey-400); border-color: var(--ec-grey-300); cursor: not-allowed; }
+
+/* Tertiary (text) */
+.ec-btn--tertiary { background: transparent; color: var(--ec-brand); }
+.ec-btn--tertiary:hover:not(:disabled) { background: var(--ec-brand-sub); }
+.ec-btn--tertiary:active:not(:disabled) { background: var(--ec-darkblue-200); }
+.ec-btn--tertiary:disabled { color: var(--ec-grey-400); cursor: not-allowed; }
+
+/* Neutral (grey secondary, common in tables) */
+.ec-btn--neutral { background: #fff; color: var(--ec-text-secondary); border-color: var(--ec-grey-300); }
+.ec-btn--neutral:hover:not(:disabled) { background: var(--ec-grey-100); }
+.ec-btn--neutral:disabled { color: var(--ec-grey-400); cursor: not-allowed; }
+
+/* Danger */
+.ec-btn--danger { background: var(--ec-danger-500); color: #fff; }
+.ec-btn--danger:hover:not(:disabled) { background: var(--ec-danger-600); }
+
+/* Icon-only */
+.ec-btn--icon { padding: 0; width: 44px; }
+.ec-btn--icon.ec-btn--sm { width: 36px; }
+.ec-btn--icon.ec-btn--lg { width: 54px; }
+
+/* --------------------------------------------------------------------------
+   BADGE
+   Shapes: square (4px radius) / round (pill)
+   Variants: brand / brandSub / info / success / danger / caution / grey
+   Styles: fill / outline / dot
+   -------------------------------------------------------------------------- */
+.ec-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--ec-radius-sm);
+  font-family: var(--ec-font-family-base);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: var(--ec-tracking-ko);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.ec-badge--pill { border-radius: var(--ec-radius-pill); }
+
+.ec-badge--brand-fill     { background: var(--ec-brand); color: #fff; }
+.ec-badge--brand-outline  { background: var(--ec-brand-sub); color: var(--ec-brand); border-color: var(--ec-darkblue-200); }
+
+.ec-badge--sub-fill       { background: var(--ec-brand-sub); color: var(--ec-brand); }
+.ec-badge--sub-outline    { background: #fff; color: var(--ec-brand); border-color: var(--ec-brand-sub); }
+
+.ec-badge--info-fill      { background: var(--ec-blue-500); color: #fff; }
+.ec-badge--info-outline   { background: var(--ec-blue-50); color: var(--ec-blue-500); border-color: var(--ec-blue-100); }
+
+.ec-badge--success-fill   { background: var(--ec-green-500); color: #fff; }
+.ec-badge--success-outline{ background: var(--ec-lightgreen-50); color: var(--ec-green-600); border-color: var(--ec-lightgreen-200); }
+
+.ec-badge--danger-fill    { background: var(--ec-danger-500); color: #fff; }
+.ec-badge--danger-outline { background: var(--ec-danger-50); color: var(--ec-danger-500); border-color: var(--ec-danger-100); }
+
+.ec-badge--caution-fill   { background: var(--ec-orange-500); color: #fff; }
+.ec-badge--caution-outline{ background: var(--ec-orange-50); color: var(--ec-orange-700); border-color: var(--ec-orange-100); }
+
+.ec-badge--grey-fill      { background: var(--ec-grey-700); color: #fff; }
+.ec-badge--grey-outline   { background: var(--ec-grey-100); color: var(--ec-grey-700); border-color: var(--ec-grey-300); }
+
+/* Dot (inline status indicator) */
+.ec-badge-dot { display: inline-block; width: 8px; height: 8px; border-radius: 999px; }
+.ec-badge-dot--brand   { background: var(--ec-brand); }
+.ec-badge-dot--success { background: var(--ec-green-500); }
+.ec-badge-dot--info    { background: var(--ec-blue-500); }
+.ec-badge-dot--danger  { background: var(--ec-danger-500); }
+.ec-badge-dot--caution { background: var(--ec-orange-500); }
+.ec-badge-dot--grey    { background: var(--ec-grey-500); }
+
+/* --------------------------------------------------------------------------
+   CHIPS — filter chips + option chips
+   -------------------------------------------------------------------------- */
+.ec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--ec-radius-pill);
+  background: #fff;
+  color: var(--ec-text-secondary);
+  border: 1px solid var(--ec-grey-300);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: var(--ec-tracking-ko);
+  cursor: pointer;
+  transition: background-color .12s ease, color .12s ease, border-color .12s ease;
+}
+.ec-chip:hover { background: var(--ec-grey-50); }
+.ec-chip--active { background: var(--ec-brand-sub); color: var(--ec-brand); border-color: var(--ec-brand); font-weight: 600; }
+.ec-chip--active:hover { background: var(--ec-darkblue-200); }
+.ec-chip--filled { background: var(--ec-brand); color: #fff; border-color: var(--ec-brand); }
+.ec-chip--disabled { color: var(--ec-grey-400); border-color: var(--ec-grey-200); cursor: not-allowed; background: var(--ec-grey-50); }
+
+/* --------------------------------------------------------------------------
+   TEXT FIELD
+   -------------------------------------------------------------------------- */
+.ec-field { display: flex; flex-direction: column; gap: 6px; font-family: var(--ec-font-family-base); }
+.ec-field__label { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ec-text-primary); letter-spacing: var(--ec-tracking-ko); }
+.ec-field__label .ec-field__req { color: var(--ec-danger-500); margin-left: 2px; }
+
+.ec-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid var(--ec-grey-300);
+  border-radius: var(--ec-radius-sm);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--ec-text-primary);
+  letter-spacing: var(--ec-tracking-ko);
+  transition: border-color .12s ease, box-shadow .12s ease;
+  width: 100%;
+}
+.ec-input::placeholder { color: var(--ec-text-placeholder); }
+.ec-input:hover:not(:disabled) { border-color: var(--ec-grey-500); }
+.ec-input:focus { outline: none; border-color: var(--ec-brand); box-shadow: 0 0 0 3px rgba(50,61,163,0.12); }
+.ec-input:disabled { background: var(--ec-grey-100); color: var(--ec-text-disabled); cursor: not-allowed; }
+.ec-input--readonly { background: var(--ec-grey-50); }
+.ec-input--error { border-color: var(--ec-danger-500); }
+.ec-input--error:focus { box-shadow: 0 0 0 3px rgba(229,57,53,0.12); }
+.ec-input--lg { height: 48px; }
+
+.ec-field__hint { font-size: 12px; line-height: 18px; color: var(--ec-text-quartiary); letter-spacing: var(--ec-tracking-ko); }
+.ec-field__hint--error { color: var(--ec-danger-500); }
+
+/* Wrapper for leading/trailing icons inside the input */
+.ec-input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid var(--ec-grey-300);
+  border-radius: var(--ec-radius-sm);
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+.ec-input-group:focus-within { border-color: var(--ec-brand); box-shadow: 0 0 0 3px rgba(50,61,163,0.12); }
+.ec-input-group input { flex: 1; border: none; outline: none; background: transparent; font-family: inherit; font-size: 16px; letter-spacing: var(--ec-tracking-ko); color: var(--ec-text-primary); }
+.ec-input-group input::placeholder { color: var(--ec-text-placeholder); }
+
+/* --------------------------------------------------------------------------
+   CARD
+   -------------------------------------------------------------------------- */
+.ec-card {
+  background: #fff;
+  border: 1px solid var(--ec-border-subtle);
+  border-radius: var(--ec-radius-md);
+  box-shadow: var(--ec-shadow-1);
+}
+.ec-card--flat    { box-shadow: none; }
+.ec-card--elevated { border: 0; box-shadow: var(--ec-shadow-card); }
+
+.ec-card__header { padding: 20px 24px; border-bottom: 1px solid var(--ec-border-subtle); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.ec-card__title  { font-size: 18px; line-height: 26px; font-weight: 700; letter-spacing: var(--ec-tracking-ko); color: var(--ec-text-primary); }
+.ec-card__body   { padding: 24px; }
+
+/* --------------------------------------------------------------------------
+   TABLE
+   -------------------------------------------------------------------------- */
+.ec-table { width: 100%; border-collapse: separate; border-spacing: 0; font-family: var(--ec-font-family-base); letter-spacing: var(--ec-tracking-ko); }
+.ec-table thead th {
+  background: var(--ec-grey-50);
+  color: var(--ec-text-secondary);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--ec-border-default);
+  white-space: nowrap;
+}
+.ec-table tbody td {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ec-text-primary);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--ec-border-subtle);
+  vertical-align: middle;
+}
+.ec-table tbody tr:hover td { background: var(--ec-grey-50); }
+.ec-table tbody tr:last-child td { border-bottom: 0; }
+
+/* --------------------------------------------------------------------------
+   TAB
+   -------------------------------------------------------------------------- */
+.ec-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--ec-border-default); }
+.ec-tab {
+  position: relative;
+  padding: 12px 16px;
+  background: transparent;
+  border: 0;
+  font-family: var(--ec-font-family-base);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--ec-text-tertiary);
+  cursor: pointer;
+  letter-spacing: var(--ec-tracking-ko);
+  transition: color .12s ease;
+}
+.ec-tab:hover { color: var(--ec-text-primary); }
+.ec-tab[aria-selected="true"] { color: var(--ec-brand); font-weight: 700; }
+.ec-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--ec-brand);
+}
+
+/* --------------------------------------------------------------------------
+   TOAST
+   -------------------------------------------------------------------------- */
+.ec-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--ec-grey-900);
+  color: #fff;
+  border-radius: var(--ec-radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: var(--ec-tracking-ko);
+  box-shadow: var(--ec-shadow-card);
+}
+.ec-toast--success { background: var(--ec-green-500); }
+.ec-toast--danger  { background: var(--ec-danger-500); }
+.ec-toast--info    { background: var(--ec-blue-500); }
+
+/* --------------------------------------------------------------------------
+   TOOLTIP
+   -------------------------------------------------------------------------- */
+.ec-tooltip {
+  display: inline-block;
+  padding: 6px 10px;
+  background: var(--ec-grey-900);
+  color: #fff;
+  border-radius: var(--ec-radius-sm);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: var(--ec-tracking-ko);
+  box-shadow: var(--ec-shadow-2);
+}
+
+/* --------------------------------------------------------------------------
+   MODAL
+   -------------------------------------------------------------------------- */
+.ec-modal {
+  background: #fff;
+  border-radius: var(--ec-radius-lg);
+  box-shadow: var(--ec-shadow-modal);
+  width: 480px;
+  max-width: calc(100% - 48px);
+  overflow: hidden;
+}
+.ec-modal__header { padding: 24px 24px 0; }
+.ec-modal__title  { font-size: 20px; line-height: 30px; font-weight: 700; color: var(--ec-text-primary); letter-spacing: var(--ec-tracking-ko); }
+.ec-modal__body   { padding: 12px 24px 24px; color: var(--ec-text-secondary); font-size: 16px; line-height: 24px; letter-spacing: var(--ec-tracking-ko); }
+.ec-modal__actions { padding: 0 24px 24px; display: flex; gap: 8px; justify-content: flex-end; }
+
+/* --------------------------------------------------------------------------
+   STATUS CHIP (data-row state)
+   -------------------------------------------------------------------------- */
+.ec-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--ec-radius-pill);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: var(--ec-tracking-ko);
+}
+.ec-status--pending { background: var(--ec-orange-50); color: var(--ec-orange-700); }
+.ec-status--active  { background: var(--ec-lightgreen-50); color: var(--ec-green-600); }
+.ec-status--review  { background: var(--ec-blue-50); color: var(--ec-blue-500); }
+.ec-status--closed  { background: var(--ec-grey-100); color: var(--ec-grey-700); }
+.ec-status--rejected{ background: var(--ec-danger-50); color: var(--ec-danger-500); }

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이로움케어 · 메인 (Print)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../colors_and_type.css">
+<link rel="stylesheet" href="../../components.css">
+<link rel="stylesheet" href="main-renewal/styles.css">
+<style>
+  /* 화면 기준은 원본과 동일하게, 인쇄 시 단일 페이지로 캡처 */
+  html, body { margin: 0; }
+  body { background: var(--ec-grey-100); }
+
+  /* 인쇄 시 sticky/fixed 비활성화, 인터랙티브 오버레이 숨김 */
+  .mr-mega-overlay,
+  .mr-modal-scrim,
+  .mr-toast,
+  .mr-gnb__search-panel,
+  .mr-mega { display: none !important; }
+
+  @media print {
+    /* 한 페이지에 전체 화면이 들어가도록 큰 페이지 사이즈 */
+    @page {
+      size: 1440px 2900px;
+      margin: 0;
+    }
+
+    /* 배경/색상 강제 인쇄 */
+    *, *::before, *::after {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    html, body {
+      width: 1440px;
+      background: var(--ec-grey-100) !important;
+    }
+
+    /* sticky/fixed 해제 → 자연스럽게 흐르도록 */
+    .mr-gnb, .mr-gnb-util, .mr-gnb-cat { position: static !important; }
+
+    /* 카드/섹션 분할 방지 */
+    .mr-card, .mr-banner, .mr-snb__remote { break-inside: avoid; page-break-inside: avoid; }
+
+    /* 호버/포커스 잔여 효과 제거 */
+    *:hover, *:focus { background-color: inherit !important; }
+  }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="main-renewal/EcGnb.jsx"></script>
+  <script type="text/babel" src="main-renewal/EcSnb.jsx"></script>
+  <script type="text/babel" src="main-renewal/EcContent.jsx"></script>
+  <script type="text/babel" src="main-renewal/EcFooter.jsx"></script>
+  <script type="text/babel" src="main-renewal/App.jsx"></script>
+
+  <!-- 자동 인쇄: React 렌더 + 폰트 로드 + 안정화 대기 후 print -->
+  <script type="text/babel">
+    (async () => {
+      // 1) React 렌더 완료 대기 (root에 자식이 생길 때까지)
+      const waitRender = () => new Promise(resolve => {
+        const check = () => {
+          const root = document.getElementById('root');
+          if (root && root.children.length > 0) return resolve();
+          requestAnimationFrame(check);
+        };
+        check();
+      });
+      await waitRender();
+
+      // 2) 폰트 로드 완료 대기
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (e) {}
+      }
+
+      // 3) 이미지 로드 대기
+      const imgs = Array.from(document.images || []);
+      await Promise.all(imgs.map(img => img.complete ? null : new Promise(r => {
+        img.addEventListener('load', r, { once: true });
+        img.addEventListener('error', r, { once: true });
+      })));
+
+      // 4) 추가 안정화 (배너 등)
+      await new Promise(r => setTimeout(r, 600));
+
+      window.print();
+    })();
+  </script>
+</body>
+</html>

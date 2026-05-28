@@ -1,0 +1,328 @@
+/* =========================================================================
+   EroumCare — colors_and_type.css
+   Design System v1.0.3
+   Source of truth: [이로움Care] 디자인시스템.fig (Style-Guide + Typography pages)
+   ========================================================================= */
+
+@import url("./fonts/suit.css");
+
+:root {
+  /* -----------------------------------------------------------------------
+     1. PRIMITIVE COLOR — raw scales from the Figma "Primitive Color" frame
+     ---------------------------------------------------------------------- */
+
+  /* Base */
+  --ec-black: #000000;
+  --ec-white: #FFFFFF;
+
+  /* Grey (neutral) */
+  --ec-grey-50:  #FAFAFA;
+  --ec-grey-100: #F5F5F5;
+  --ec-grey-200: #EEEEEE;
+  --ec-grey-300: #E0E0E0;
+  --ec-grey-400: #BDBDBD;
+  --ec-grey-500: #9E9E9E;
+  --ec-grey-600: #757575;
+  --ec-grey-700: #616161;
+  --ec-grey-800: #424242;
+  --ec-grey-900: #212121;
+
+  /* Pink */
+  --ec-pink-50:  #FCE4EC;
+  --ec-pink-100: #F8BBD0;
+  --ec-pink-200: #F48FB1;
+  --ec-pink-300: #F06292;
+  --ec-pink-400: #EC407A;
+  --ec-pink-500: #DD00A9;
+  --ec-pink-600: #C2185B;
+  --ec-pink-700: #AD1457;
+  --ec-pink-800: #880E4F;
+  --ec-pink-900: #560027;
+
+  /* Orange */
+  --ec-orange-50:  #FFF3E0;
+  --ec-orange-100: #FFE0B2;
+  --ec-orange-200: #FFCC80;
+  --ec-orange-300: #FFB74D;
+  --ec-orange-400: #FFA726;
+  --ec-orange-500: #FF9015;
+  --ec-orange-600: #FB8C00;
+  --ec-orange-700: #F57C00;
+  --ec-orange-800: #EF6C00;
+  --ec-orange-900: #E65100;
+
+  /* Yellow */
+  --ec-yellow-50:  #FFFDE7;
+  --ec-yellow-100: #FFF9C4;
+  --ec-yellow-200: #FFF59D;
+  --ec-yellow-300: #FFF176;
+  --ec-yellow-400: #FFEE58;
+  --ec-yellow-500: #FFD600;
+  --ec-yellow-600: #FDD835;
+  --ec-yellow-700: #FBC02D;
+  --ec-yellow-800: #F9A825;
+  --ec-yellow-900: #F57F17;
+
+  /* Lightgreen */
+  --ec-lightgreen-50:  #F2FDE4;
+  --ec-lightgreen-100: #DCEDC8;
+  --ec-lightgreen-200: #C5E1A5;
+  --ec-lightgreen-300: #AED581;
+  --ec-lightgreen-400: #9CCC65;
+  --ec-lightgreen-500: #93D500;
+  --ec-lightgreen-600: #7CB342;
+  --ec-lightgreen-700: #689F38;
+  --ec-lightgreen-800: #558B2F;
+  --ec-lightgreen-900: #33691E;
+
+  /* Green */
+  --ec-green-50:  #E8F5E9;
+  --ec-green-100: #C8E6C9;
+  --ec-green-200: #A5D6A7;
+  --ec-green-300: #81C784;
+  --ec-green-400: #66BB6A;
+  --ec-green-500: #09AF00;
+  --ec-green-600: #339A02;
+  --ec-green-700: #2E7D32;
+  --ec-green-800: #1B5E20;
+  --ec-green-900: #0D3F11;
+
+  /* Blue (information) */
+  --ec-blue-50:  #EFF6FF;
+  --ec-blue-100: #BBDEFB;
+  --ec-blue-200: #90CAF9;
+  --ec-blue-300: #64B5F6;
+  --ec-blue-400: #42A5F5;
+  --ec-blue-500: #0072DC;
+  --ec-blue-600: #1976D2;
+  --ec-blue-700: #1565C0;
+  --ec-blue-800: #0D47A1;
+  --ec-blue-900: #052C6C;
+
+  /* Darkblue — BRAND family */
+  --ec-darkblue-50:  #EFF1FD;
+  --ec-darkblue-100: #E3E5F5;   /* brandSub base */
+  --ec-darkblue-200: #CED2F4;
+  --ec-darkblue-300: #A5ACE8;
+  --ec-darkblue-400: #6975C8;
+  --ec-darkblue-500: #323DA3;   /* BRAND PRIMARY */
+  --ec-darkblue-600: #2A34A0;
+  --ec-darkblue-700: #141E76;
+  --ec-darkblue-800: #0B1358;
+  --ec-darkblue-900: #050A33;
+
+  /* Danger (semantic red scale) */
+  --ec-danger-50:  #FFEBEE;
+  --ec-danger-100: #FFCDD2;
+  --ec-danger-200: #EF9A9A;
+  --ec-danger-500: #E53935;
+  --ec-danger-600: #C62828;
+  --ec-danger-700: #B71C1C;
+
+  /* -----------------------------------------------------------------------
+     2. THEME / SEMANTIC SURFACE ROLES (주 사용 컬러)
+     Names mirror the Figma "Sementic" frame: text / bg / border / icon
+     ---------------------------------------------------------------------- */
+
+  /* Brand */
+  --ec-brand:            var(--ec-darkblue-500);  /* #323DA3 */
+  --ec-brand-hover:      var(--ec-darkblue-600);
+  --ec-brand-pressed:    var(--ec-darkblue-700);
+  --ec-brand-sub:        var(--ec-darkblue-100);  /* #E3E5F5 */
+  --ec-brand-sub-strong: var(--ec-darkblue-200);
+
+  /* Text */
+  --ec-text-primary:   #1A1A1A;  /* neutral/900 */
+  --ec-text-secondary: #333333;  /* neutral/800 */
+  --ec-text-tertiary:  #555555;  /* neutral/700 */
+  --ec-text-quartiary: #616161;  /* neutral/600 */
+  --ec-text-placeholder: #9E9E9E;
+  --ec-text-disabled:  #BDBDBD;
+  --ec-text-inverse:   #FFFFFF;
+  --ec-text-brand:     var(--ec-brand);
+  --ec-text-danger:    var(--ec-danger-500);
+  --ec-text-success:   var(--ec-green-500);
+  --ec-text-info:      var(--ec-blue-500);
+  --ec-text-caution:   var(--ec-orange-500);
+  --ec-text-link:      var(--ec-blue-500);
+
+  /* Background */
+  --ec-bg-base:        #FFFFFF;
+  --ec-bg-subtle:      #FAFAFA;
+  --ec-bg-soft:        #F5F5F5;
+  --ec-bg-muted:       #EEEEEE;
+  --ec-bg-elevated:    #FFFFFF;
+  --ec-bg-scrim:       rgba(0, 0, 0, 0.50);
+  --ec-bg-brand:       var(--ec-brand);
+  --ec-bg-brand-sub:   var(--ec-brand-sub);
+  --ec-bg-info:        var(--ec-blue-50);
+  --ec-bg-success:     var(--ec-lightgreen-50);
+  --ec-bg-danger:      var(--ec-danger-50);
+  --ec-bg-caution:     var(--ec-orange-50);
+
+  /* Border */
+  --ec-border-subtle:  #EEEEEE;
+  --ec-border-default: #E0E0E0;
+  --ec-border-strong:  #BDBDBD;
+  --ec-border-focus:   var(--ec-brand);
+  --ec-border-brand:   var(--ec-brand);
+  --ec-border-danger:  var(--ec-danger-500);
+  --ec-border-success: var(--ec-green-500);
+  --ec-border-info:    var(--ec-blue-500);
+
+  /* Icon */
+  --ec-icon-primary:   #1A1A1A;
+  --ec-icon-secondary: #555555;
+  --ec-icon-tertiary:  #9E9E9E;
+  --ec-icon-disabled:  #BDBDBD;
+  --ec-icon-brand:     var(--ec-brand);
+  --ec-icon-inverse:   #FFFFFF;
+  --ec-icon-danger:    var(--ec-danger-500);
+  --ec-icon-success:   var(--ec-green-500);
+  --ec-icon-info:      var(--ec-blue-500);
+  --ec-icon-caution:   var(--ec-orange-500);
+
+  /* -----------------------------------------------------------------------
+     3. RADIUS — Shape scale (from Figma button/card/chip/modal components)
+     ---------------------------------------------------------------------- */
+  --ec-radius-xs:    2px;   /* nested tags */
+  --ec-radius-sm:    4px;   /* buttons, inputs, badges */
+  --ec-radius-md:    8px;   /* cards, menu items */
+  --ec-radius-lg:    12px;  /* large cards, modals on PC */
+  --ec-radius-xl:    20px;  /* feature cards, hero panels */
+  --ec-radius-pill:  999px; /* chips, dot badges, avatars */
+
+  /* -----------------------------------------------------------------------
+     4. ELEVATION — named shadow tokens (from Figma "Elevation" frame)
+     ---------------------------------------------------------------------- */
+  --ec-shadow-1: 0 2px 2px 0 rgba(0,0,0,0.05);
+  --ec-shadow-2: 0 1px 2px 0 rgba(0,0,0,0.12);
+  --ec-shadow-3: 0 0 2px 0 rgba(0,0,0,0.20);
+  --ec-shadow-4: 0 0 4px 0 rgba(0,0,0,0.20);
+  --ec-shadow-5-left: -8px 0 16px 0 rgba(0,0,0,0.12), 0 0 8px 0 rgba(0,0,0,0.20);
+  --ec-shadow-6-top:  0 -4px 16px 0 rgba(0,0,0,0.12);
+  --ec-shadow-card:   0 2px 8px 0 rgba(0,0,0,0.08);
+  --ec-shadow-modal:  0 8px 24px 0 rgba(0,0,0,0.12), 0 2px 8px 0 rgba(0,0,0,0.08);
+
+  /* -----------------------------------------------------------------------
+     5. SPACING — 4px grid
+     ---------------------------------------------------------------------- */
+  --ec-space-0: 0px;
+  --ec-space-1: 4px;
+  --ec-space-2: 8px;
+  --ec-space-3: 12px;
+  --ec-space-4: 16px;
+  --ec-space-5: 20px;
+  --ec-space-6: 24px;
+  --ec-space-8: 32px;
+  --ec-space-10: 40px;
+  --ec-space-12: 48px;
+  --ec-space-16: 64px;
+
+  /* -----------------------------------------------------------------------
+     6. LAYOUT — fixed widths per design system
+     ---------------------------------------------------------------------- */
+  --ec-layout-pc-width: 1060px;
+  --ec-layout-sidenav-width: 240px;
+  --ec-layout-header-height: 64px;
+  --ec-layout-mobile-width: 390px;
+  --ec-layout-mobile-small: 360px;
+  --ec-layout-mobile-header: 56px;
+
+  /* -----------------------------------------------------------------------
+     7. TYPOGRAPHY — SUIT scale (Figma "텍스트 스타일" frame)
+     Scale tokens — raw values
+     ---------------------------------------------------------------------- */
+  --ec-font-family-base: "SUIT", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+
+  /* Heading scale */
+  --ec-heading-xxl-size: 36px;  --ec-heading-xxl-lh: 46px;
+  --ec-heading-xl-size:  32px;  --ec-heading-xl-lh:  42px;
+  --ec-heading-lg-size:  28px;  --ec-heading-lg-lh:  38px;
+  --ec-heading-md-size:  24px;  --ec-heading-md-lh:  34px;
+  --ec-heading-sm-size:  20px;  --ec-heading-sm-lh:  30px;
+
+  /* Body scale (incl. title) */
+  --ec-body-md-size: 18px;  --ec-body-md-lh: 26px;
+  --ec-body-sm-size: 16px;  --ec-body-sm-lh: 24px;
+  --ec-body-ss-size: 14px;  --ec-body-ss-lh: 20px;  /* MINIMUM per accessibility rule */
+
+  /* Caption scale */
+  --ec-caption-size: 12px;  --ec-caption-lh: 18px;
+
+  /* Letter spacing — applied broadly in Figma */
+  --ec-tracking-ko: -0.015em;
+
+  /* Weights */
+  --ec-weight-regular:  400;
+  --ec-weight-medium:   500;
+  --ec-weight-semibold: 600;
+  --ec-weight-bold:     700;
+  --ec-weight-heavy:    900;
+}
+
+/* ===========================================================================
+   RESET + BASE (light touch — not a global reset)
+   =========================================================================== */
+
+html, body {
+  font-family: var(--ec-font-family-base);
+  color: var(--ec-text-primary);
+  background: var(--ec-bg-base);
+  letter-spacing: var(--ec-tracking-ko);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ===========================================================================
+   SEMANTIC TYPOGRAPHY CLASSES
+   Names follow Figma: XXL/XL/LG/MD/SM/SS  +  Heavy/Bold/SemiBold/Regular
+   Usage:  <h1 class="ec-type-heading-lg-bold">…</h1>
+   =========================================================================== */
+
+/* Heading */
+.ec-type-heading-xxl-heavy { font-size: var(--ec-heading-xxl-size); line-height: var(--ec-heading-xxl-lh); font-weight: var(--ec-weight-heavy); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-heading-xxl-bold  { font-size: var(--ec-heading-xxl-size); line-height: var(--ec-heading-xxl-lh); font-weight: var(--ec-weight-bold); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-heading-xl-heavy  { font-size: var(--ec-heading-xl-size);  line-height: var(--ec-heading-xl-lh);  font-weight: var(--ec-weight-heavy); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-heading-xl-bold   { font-size: var(--ec-heading-xl-size);  line-height: var(--ec-heading-xl-lh);  font-weight: var(--ec-weight-bold); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-heading-lg-heavy  { font-size: var(--ec-heading-lg-size);  line-height: var(--ec-heading-lg-lh);  font-weight: var(--ec-weight-heavy); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-heading-lg-bold   { font-size: var(--ec-heading-lg-size);  line-height: var(--ec-heading-lg-lh);  font-weight: var(--ec-weight-bold); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-heading-md-heavy  { font-size: var(--ec-heading-md-size);  line-height: var(--ec-heading-md-lh);  font-weight: var(--ec-weight-heavy); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-heading-md-bold   { font-size: var(--ec-heading-md-size);  line-height: var(--ec-heading-md-lh);  font-weight: var(--ec-weight-bold); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-heading-sm-heavy  { font-size: var(--ec-heading-sm-size);  line-height: var(--ec-heading-sm-lh);  font-weight: var(--ec-weight-heavy); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-heading-sm-bold   { font-size: var(--ec-heading-sm-size);  line-height: var(--ec-heading-sm-lh);  font-weight: var(--ec-weight-bold); letter-spacing: var(--ec-tracking-ko); }
+
+/* Body — MD / SM / SS (14px minimum) */
+.ec-type-body-md-heavy    { font-size: var(--ec-body-md-size); line-height: var(--ec-body-md-lh); font-weight: var(--ec-weight-heavy); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-body-md-bold     { font-size: var(--ec-body-md-size); line-height: var(--ec-body-md-lh); font-weight: var(--ec-weight-bold); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-body-md-semibold { font-size: var(--ec-body-md-size); line-height: var(--ec-body-md-lh); font-weight: var(--ec-weight-semibold); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-body-md-regular  { font-size: var(--ec-body-md-size); line-height: var(--ec-body-md-lh); font-weight: var(--ec-weight-regular); letter-spacing: var(--ec-tracking-ko); }
+
+.ec-type-body-sm-heavy    { font-size: var(--ec-body-sm-size); line-height: var(--ec-body-sm-lh); font-weight: var(--ec-weight-heavy); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-body-sm-bold     { font-size: var(--ec-body-sm-size); line-height: var(--ec-body-sm-lh); font-weight: var(--ec-weight-bold); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-body-sm-semibold { font-size: var(--ec-body-sm-size); line-height: var(--ec-body-sm-lh); font-weight: var(--ec-weight-semibold); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-body-sm-regular  { font-size: var(--ec-body-sm-size); line-height: var(--ec-body-sm-lh); font-weight: var(--ec-weight-regular); letter-spacing: var(--ec-tracking-ko); }
+
+.ec-type-body-ss-heavy    { font-size: var(--ec-body-ss-size); line-height: var(--ec-body-ss-lh); font-weight: var(--ec-weight-heavy); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-body-ss-bold     { font-size: var(--ec-body-ss-size); line-height: var(--ec-body-ss-lh); font-weight: var(--ec-weight-bold); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-body-ss-semibold { font-size: var(--ec-body-ss-size); line-height: var(--ec-body-ss-lh); font-weight: var(--ec-weight-semibold); letter-spacing: var(--ec-tracking-ko); }
+.ec-type-body-ss-regular  { font-size: var(--ec-body-ss-size); line-height: var(--ec-body-ss-lh); font-weight: var(--ec-weight-regular); letter-spacing: var(--ec-tracking-ko); }
+
+/* Caption */
+.ec-type-caption          { font-size: var(--ec-caption-size); line-height: var(--ec-caption-lh); font-weight: var(--ec-weight-medium); letter-spacing: var(--ec-tracking-ko); }
+
+/* ===========================================================================
+   SEMANTIC ELEMENT DEFAULTS
+   These give well-styled defaults to native tags — you can always override
+   with the ec-type-* classes above.
+   =========================================================================== */
+
+.ec-prose h1 { font-size: var(--ec-heading-xl-size);  line-height: var(--ec-heading-xl-lh);  font-weight: var(--ec-weight-bold); letter-spacing: var(--ec-tracking-ko); color: var(--ec-text-primary); }
+.ec-prose h2 { font-size: var(--ec-heading-lg-size);  line-height: var(--ec-heading-lg-lh);  font-weight: var(--ec-weight-bold); letter-spacing: var(--ec-tracking-ko); color: var(--ec-text-primary); }
+.ec-prose h3 { font-size: var(--ec-heading-md-size);  line-height: var(--ec-heading-md-lh);  font-weight: var(--ec-weight-bold); letter-spacing: var(--ec-tracking-ko); color: var(--ec-text-primary); }
+.ec-prose h4 { font-size: var(--ec-heading-sm-size);  line-height: var(--ec-heading-sm-lh);  font-weight: var(--ec-weight-bold); letter-spacing: var(--ec-tracking-ko); color: var(--ec-text-primary); }
+.ec-prose h5 { font-size: var(--ec-body-md-size);     line-height: var(--ec-body-md-lh);     font-weight: var(--ec-weight-semibold); letter-spacing: var(--ec-tracking-ko); color: var(--ec-text-primary); }
+.ec-prose p  { font-size: var(--ec-body-sm-size);     line-height: var(--ec-body-sm-lh);     font-weight: var(--ec-weight-regular); letter-spacing: var(--ec-tracking-ko); color: var(--ec-text-secondary); }
+.ec-prose small { font-size: var(--ec-body-ss-size);  line-height: var(--ec-body-ss-lh);     color: var(--ec-text-quartiary); }
+.ec-prose a  { color: var(--ec-text-link); text-decoration: underline; text-underline-offset: 2px; }
